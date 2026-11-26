@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DompetKeluarga — Anggaran Rumah Tangga</title>
+  <meta name="description" content="DompetKeluarga: anggaran rumah tangga keluarga Indonesia — dashboard, transaksi, anggaran per kategori, tujuan tabungan, dan laporan bulanan. Semua data tersimpan di perangkat Anda.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/dashboard"><span class="brand-mark">🏠</span> Dompet<span>Keluarga</span></a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a class="nav-link" href="#/dashboard">Dashboard</a>
+      <a class="nav-link" href="#/transaksi">Transaksi</a>
+      <a class="nav-link" href="#/anggaran">Anggaran</a>
+      <a class="nav-link" href="#/tujuan">Tujuan Tabungan</a>
+      <a class="nav-link" href="#/laporan">Laporan</a>
+    </nav>
+  </header>
+
+  <main id="view" class="container" aria-live="polite"></main>
+
+  <footer class="site-footer">
+    <p><strong>DompetKeluarga</strong> — dibuat untuk keluarga Indonesia yang ingin uangnya terkendali.</p>
+    <p>Anggota: Budi, Sari &amp; Raka · Data contoh bulan November 2026 · Perubahan Anda tersimpan di perangkat ini (localStorage).</p>
+    <p><button id="reset-data" class="btn ghost small" type="button">Kembalikan data awal</button></p>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
