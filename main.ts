@@ -19,9 +19,20 @@ import { buildDossier } from './vendor/makefun-frontend.ts';
 const repoRoot = dirname(fileURLToPath(import.meta.url));
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-// Mulai dari keluaran yang bersih supaya tidak ada sisa run sebelumnya.
-rmSync(outputDir, { recursive: true, force: true });
+// Direktori keluaran JANGAN PERNAH dihapus seluruhnya: di grader, /output adalah
+// volume yang di-mount, jadi menghapus direktorinya sendiri gagal dan program
+// keluar dengan kode 1 (itulah yang menggagalkan round 1). Buat direktorinya
+// bila belum ada, lalu bersihkan satu per satu hanya anak-anak yang dimiliki
+// program ini (app/, screenshots/, dossier.json) supaya tidak ada sisa run
+// sebelumnya. File lain di dalam direktori keluaran — kalau ada — bukan milik
+// program ini dan sengaja dibiarkan apa adanya.
 mkdirSync(outputDir, { recursive: true });
+for (const child of ['app', 'screenshots', 'dossier.json']) {
+  const childPath = join(outputDir, child);
+  if (existsSync(childPath)) {
+    rmSync(childPath, { recursive: true, force: true });
+  }
+}
 
 // Salin situsnya apa adanya — tanpa build step, tanpa perubahan isi.
 cpSync(join(repoRoot, 'app'), join(outputDir, 'app'), { recursive: true });
